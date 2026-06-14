@@ -1,0 +1,297 @@
+/* ===================================================
+   オートビルドタウン  style.css
+   明るい・子ども向け・ブロック風・絵本のような雰囲気
+   =================================================== */
+
+:root{
+  --sky-top:#7ec8ff;
+  --sky-bottom:#bfe8ff;
+  --ground:#7bc96f;
+  --ground-dark:#5fae54;
+  --wood:#c98a4b;
+  --wood-dark:#a96c33;
+  --paper:#fff6e0;
+  --ink:#4a3422;
+  --yellow:#ffcf3f;
+  --orange:#ff9a3c;
+  --naoshi:#3a2a52;
+  --naoshi-eye:#ff3b3b;
+  --night-top:#11183a;
+  --night-bottom:#27336b;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+html,body{
+  margin:0;padding:0;height:100%;
+  font-family:"Hiragino Maru Gothic Pro","Yu Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  overflow:hidden;
+  background:#2a2540;
+  user-select:none;
+}
+
+#app{position:relative;width:100vw;height:100vh;overflow:hidden;}
+
+/* ---------- 画面の切り替え ---------- */
+.screen{
+  position:absolute;inset:0;
+  display:none;
+  flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.screen.active{display:flex;}
+.hidden{display:none !important;}
+
+/* ---------- 共通カード ---------- */
+.title-card{
+  background:var(--paper);
+  border:6px solid var(--wood);
+  border-radius:26px;
+  padding:30px 28px;
+  text-align:center;
+  max-width:560px;width:90%;
+  box-shadow:0 14px 0 var(--wood-dark),0 22px 40px rgba(0,0,0,.35);
+}
+
+/* ---------- タイトル画面 ---------- */
+#title-screen{
+  background:
+    radial-gradient(120% 80% at 50% 0%, #aee3ff 0%, #7ec8ff 45%, #6fd06a 100%);
+}
+.game-title{
+  font-size:clamp(34px,8vw,64px);
+  margin:0 0 4px;
+  letter-spacing:1px;
+  text-shadow:0 4px 0 #00000022;
+}
+.t-orange{color:var(--orange);-webkit-text-stroke:2px #fff;}
+.t-blue{color:#3aa0ff;-webkit-text-stroke:2px #fff;}
+.subtitle{
+  font-size:clamp(18px,4vw,26px);
+  color:var(--wood-dark);font-weight:bold;margin:0 0 14px;
+}
+.catch{font-size:15px;line-height:1.7;color:#6a5238;margin:0 0 18px;}
+.saved-town{
+  background:var(--yellow);border:3px solid var(--wood);
+  border-radius:14px;padding:8px 12px;font-weight:bold;margin:0 auto 18px;display:inline-block;
+}
+.title-buttons{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.hint{margin:18px 0 0;font-size:12px;color:#a48a6a;}
+
+/* ---------- ボタン ---------- */
+.big-btn{
+  font-family:inherit;font-size:20px;font-weight:bold;
+  border:none;border-radius:16px;padding:14px 26px;cursor:pointer;
+  width:80%;max-width:340px;transition:transform .08s;
+}
+.big-btn:active{transform:translateY(3px);}
+.primary{background:var(--orange);color:#fff;box-shadow:0 6px 0 #d9701f;}
+.ghost{background:#efe3c8;color:var(--wood-dark);box-shadow:0 6px 0 #cdbc97;font-size:16px;}
+
+/* ===================================================
+   ゲーム画面
+   =================================================== */
+#game-screen{justify-content:flex-start;background:#222;}
+
+#hud{
+  width:100%;height:54px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;gap:8px;
+  background:linear-gradient(#fff7e3,#ffe9bd);
+  border-bottom:4px solid var(--wood);z-index:30;
+}
+.hud-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.hud-pill{
+  background:var(--wood);color:#fff;font-weight:bold;font-size:13px;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;
+}
+.hud-title{font-weight:bold;font-size:15px;color:var(--wood-dark);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mode-outside{background:#3aa0ff;}
+.mode-hero{background:#3fae50;}
+
+/* ---------- ビューポート＆ワールド ---------- */
+#viewport{
+  position:relative;width:100%;flex:1 1 auto;overflow:hidden;
+  background:linear-gradient(var(--sky-top),var(--sky-bottom));
+  transition:background .8s;
+}
+#viewport.night{background:linear-gradient(var(--night-top),var(--night-bottom));}
+#viewport.night #ground{background:linear-gradient(#2e3d2b,#1f2a1d);}
+
+#world{
+  position:absolute;left:0;top:0;
+  width:1300px;height:600px;
+  transform-origin:0 0;
+}
+#ground{
+  position:absolute;left:0;bottom:0;width:100%;height:70px;
+  background:linear-gradient(var(--ground),var(--ground-dark));
+  border-top:5px solid #4f9a45;
+  transition:background .8s;
+}
+
+/* ---------- 落下ブロック ---------- */
+.block{
+  position:absolute;width:26px;height:26px;border-radius:7px;
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 2px 3px rgba(0,0,0,.2);
+}
+.block::after{
+  content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  width:11px;height:11px;border-radius:50%;
+  background:rgba(255,255,255,.45);
+}
+
+/* ---------- AI作業員 ---------- */
+.worker{
+  position:absolute;width:30px;height:34px;
+  display:flex;align-items:flex-end;justify-content:center;
+  font-size:26px;transition:none;
+}
+.worker .bubble{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  background:#fff;border:2px solid var(--wood);border-radius:10px;
+  padding:2px 7px;font-size:11px;white-space:nowrap;color:var(--ink);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.worker .bubble.show{opacity:1;}
+
+/* ---------- 建物 ---------- */
+.building{
+  position:absolute;bottom:62px;
+  display:flex;flex-direction:column;align-items:center;
+  transform-origin:bottom center;
+  transition:filter .6s, opacity .6s;
+}
+.building .emoji{font-size:64px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));}
+.building .pile{
+  position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
+  display:flex;gap:2px;
+}
+.building .pile i{width:12px;height:12px;border-radius:3px;display:block;}
+.building .label{
+  margin-top:2px;font-size:11px;font-weight:bold;background:#fff;
+  border:2px solid var(--wood);border-radius:8px;padding:1px 6px;white-space:nowrap;
+}
+.building.grayed{filter:grayscale(1) brightness(.8);}
+.building.scanning{animation:scanShake .25s infinite;}
+.building .clinger{position:absolute;top:6px;right:-6px;font-size:22px;}
+.building .fav-badge{position:absolute;top:-10px;left:-8px;font-size:20px;}
+@keyframes scanShake{0%,100%{transform:translateX(-1px);}50%{transform:translateX(1px);}}
+
+/* 走る家はゆれる */
+.building.runner .emoji{animation:runnerWobble 1.2s infinite;}
+@keyframes runnerWobble{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+
+/* ---------- 住人 ---------- */
+.resident{
+  position:absolute;width:30px;height:34px;
+  display:flex;align-items:flex-end;justify-content:center;font-size:26px;
+}
+.resident .bubble{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  background:#fffbe8;border:2px solid var(--orange);border-radius:10px;
+  padding:3px 8px;font-size:11px;white-space:nowrap;color:var(--ink);
+  opacity:0;transition:opacity .3s;max-width:160px;
+}
+.resident .bubble.show{opacity:1;}
+
+/* ---------- 主人公 ---------- */
+#hero{
+  position:absolute;width:34px;height:40px;font-size:32px;
+  display:flex;align-items:flex-end;justify-content:center;z-index:20;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));
+}
+
+/* ---------- ナオシヤー ---------- */
+.naoshiyaa{
+  position:absolute;width:54px;height:42px;z-index:18;
+  display:flex;align-items:center;justify-content:center;font-size:34px;
+  animation:hover 1.6s ease-in-out infinite;
+}
+.naoshiyaa .eye{
+  position:absolute;width:9px;height:9px;border-radius:50%;
+  background:var(--naoshi-eye);box-shadow:0 0 8px 2px var(--naoshi-eye);
+  top:14px;left:50%;transform:translateX(-50%);
+}
+.naoshiyaa .bubble{
+  position:absolute;bottom:42px;left:50%;transform:translateX(-50%);
+  background:var(--naoshi);color:#e9e0ff;border:2px solid #6a4fa0;border-radius:8px;
+  padding:3px 8px;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .3s;
+}
+.naoshiyaa .bubble.show{opacity:1;}
+@keyframes hover{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* スキャン光線 */
+.scan-beam{
+  position:absolute;background:linear-gradient(rgba(255,80,80,.05),rgba(255,60,60,.4));
+  transform-origin:top center;z-index:17;pointer-events:none;border-radius:0 0 40% 40%;
+}
+
+/* ---------- 夜の星 ---------- */
+#weather-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;}
+.rain-drop{position:absolute;width:2px;height:14px;background:rgba(180,220,255,.7);border-radius:2px;}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;}
+
+/* ---------- メッセージウィンドウ ---------- */
+#message-window{
+  flex:0 0 auto;width:100%;min-height:62px;
+  background:var(--paper);border-top:4px solid var(--wood);
+  display:flex;align-items:center;padding:10px 16px;z-index:30;
+}
+#message-text{margin:0;font-size:15px;line-height:1.5;font-weight:bold;}
+
+/* ---------- 操作ボタン ---------- */
+.controls{
+  flex:0 0 auto;width:100%;display:flex;gap:8px;padding:10px;
+  background:linear-gradient(#ffe9bd,#ffd98a);justify-content:center;flex-wrap:wrap;z-index:30;
+}
+.ctrl-btn{
+  font-family:inherit;font-weight:bold;font-size:15px;color:var(--ink);
+  background:var(--paper);border:3px solid var(--wood);border-radius:12px;
+  padding:10px 14px;cursor:pointer;box-shadow:0 4px 0 var(--wood-dark);
+  transition:transform .07s;
+}
+.ctrl-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wood-dark);}
+.ctrl-btn.next{background:var(--orange);color:#fff;box-shadow:0 4px 0 #d9701f;}
+.ctrl-btn.fav{background:#ff7aa2;color:#fff;box-shadow:0 4px 0 #d44e78;}
+.ctrl-btn.move{font-size:22px;min-width:64px;}
+.ctrl-btn:disabled{opacity:.45;box-shadow:0 4px 0 #00000022;cursor:not-allowed;}
+
+/* ===================================================
+   名前入力画面
+   =================================================== */
+#name-screen{background:radial-gradient(120% 90% at 50% 10%,#aee3ff,#6fd06a);}
+.name-h{font-size:28px;margin:0 0 6px;color:var(--wood-dark);}
+#town-input{
+  font-family:inherit;font-size:22px;text-align:center;
+  width:90%;padding:12px;margin:14px 0;border:4px solid var(--wood);border-radius:14px;
+  background:#fff;color:var(--ink);
+}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;}
+.suggestion{
+  font-family:inherit;font-size:13px;font-weight:bold;cursor:pointer;
+  background:var(--yellow);border:2px solid var(--wood);border-radius:999px;padding:6px 12px;
+}
+
+/* ===================================================
+   エンディング画面
+   =================================================== */
+#ending-screen{
+  background:radial-gradient(120% 90% at 50% 0%,#ffe6a8,#ff9a3c 60%,#7ec8ff 100%);
+}
+.ending-card{max-width:520px;}
+.ending-sign{font-size:60px;animation:pop .6s ease;}
+.ending-name{
+  font-size:34px;margin:6px 0;color:var(--wood-dark);
+  background:var(--yellow);border:4px solid var(--wood);border-radius:14px;
+  display:inline-block;padding:6px 18px;
+}
+.ending-message{font-size:16px;line-height:1.8;margin:16px 0;}
+.ending-stats{display:flex;justify-content:center;gap:10px;margin:18px 0;flex-wrap:wrap;}
+.stat{background:#fff;border:3px solid var(--wood);border-radius:12px;padding:8px 12px;min-width:90px;}
+.stat-k{display:block;font-size:11px;color:#a07b50;}
+.stat-v{display:block;font-size:18px;font-weight:bold;}
+.saved-note{font-weight:bold;color:#3fae50;font-size:16px;margin:8px 0 18px;}
+@keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.2);}100%{transform:scale(1);}}
